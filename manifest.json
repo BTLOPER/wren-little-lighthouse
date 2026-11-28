@@ -1,0 +1,9 @@
+{
+  "name": "Wren, the Little Lighthouse",
+  "short_name": "Wren",
+  "start_url": "./",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#1f3a5f",
+  "theme_color": "#1f3a5f"
+}

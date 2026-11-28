@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1f3a5f">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="description" content="A gentle illustrated story about a little lighthouse finding her courage.">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="styles.css">
+  <title>Wren, the Little Lighthouse</title>
+  <script src="reader.js" defer></script>
+</head>
+<body>
+  <main id="stage" aria-label="Wren, the Little Lighthouse" tabindex="0">
+    <div id="scene">
+      <div id="illustration"></div>
+      <section id="text-layer" aria-label="Story text"></section>
+    </div>
+  </main>
+  <p id="loading" role="status">Opening the book...</p>
+  <p id="error" role="alert" hidden></p>
+  <p id="notice" role="status" aria-live="polite"></p>
+  <nav id="controls" aria-label="Book controls">
+    <button id="previous" type="button" aria-label="Previous screen">&#8249;</button>
+    <label class="page-picker">
+      <span class="sr-only">Choose a screen</span>
+      <select id="page-picker"></select>
+    </label>
+    <button id="next" type="button" aria-label="Next screen">&#8250;</button>
+    <button id="toggle-text" type="button" aria-pressed="true">Hide text</button>
+    <button id="narration" type="button" aria-pressed="false" disabled>Read aloud</button>
+    <label class="continue-option"><input id="continuous" type="checkbox" checked> Continue</label>
+    <button id="fullscreen" type="button" hidden>Full screen</button>
+    <span id="edition"></span>
+  </nav>
+  <audio id="audio" preload="none"></audio>
+  <noscript>This book needs JavaScript enabled to show its editable text and turn pages.</noscript>
+</body>
+</html>
