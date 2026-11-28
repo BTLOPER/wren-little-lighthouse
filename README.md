@@ -5,10 +5,10 @@ The illustration and story text are separate layers. No words are burned into an
 
 ## Read or share
 
-Version 1.2 is ready locally, but no public reading link has been deployed yet.
-Publishing requires a GitHub account permitted to create public repositories.
+Version 1.2: [Read the book](https://btloper.github.io/wren-little-lighthouse/).
+[Source repository](https://github.com/BTLOPER/wren-little-lighthouse).
 
-Once published, open the GitHub Pages link in Safari on iPad, then turn the iPad landscape.
+Open the reading link in Safari on iPad, then turn the iPad landscape.
 Tap Next/Previous, swipe horizontally, or use the screen selector.
 Tap the artwork to reveal the controls; they disappear while reading.
 Hide text shows the illustrations alone.
@@ -18,7 +18,7 @@ an internet connection; it does not install an offline copy.
 
 The ZIP is an editable website package, **not** an iPad attachment to open directly.
 Send the website link to readers. No GitHub login is required to read the published site.
-With public GitHub Pages hosting, both the repository and the website are public.
+Both the repository and the website are public.
 
 ## Edit the words and their layout
 
@@ -65,10 +65,9 @@ Do not open `index.html` directly as a file: browsers restrict loading its JSON 
 
 ## Publish updates or make a ZIP
 
-This folder is the local source repository. To publish it, create a public GitHub
-repository, push `main`, and enable GitHub Pages with the root of `main` as its source.
-The `.nojekyll` file keeps it a plain static website. After setup, commit and push
-changes to `main` to update the site.
+This folder is the source repository. Commit and push changes to `main` to update
+GitHub Pages. The Pages source is the root of `main`, with `.nojekyll` keeping it a
+plain static website.
 
 To export the committed edition, from this folder:
 
