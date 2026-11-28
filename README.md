@@ -5,7 +5,7 @@ The illustration and story text are separate layers. No words are burned into an
 
 ## Read or share
 
-Version 1.3.8: [Read the book](https://btloper.github.io/wren-little-lighthouse/).
+Version 1.3.9: [Read the book](https://btloper.github.io/wren-little-lighthouse/).
 [Source repository](https://github.com/BTLOPER/wren-little-lighthouse).
 
 Open the reading link in Safari on iPad, then turn the iPad landscape.
@@ -15,7 +15,7 @@ and fullscreen. They brighten on interaction and dim gently while reading, remai
 visible against both light and dark artwork.
 Fullscreen stays disabled if the browser does not support it.
 
-The text sits directly on the illustrations with no background panels.
+The text sits directly on the illustrations with a consistent shadow and no background panels.
 
 For an app-like view, use Safari's **Share > Add to Home Screen**. This edition requires
 an internet connection; it does not install an offline copy.
