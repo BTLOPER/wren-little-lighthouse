@@ -1,6 +1,6 @@
 {
   "title": "Wren, the Little Lighthouse",
-  "version": "1.3.9",
+  "version": "1.3.11",
   "pages": [
     {
       "id": "cover",
@@ -128,7 +128,7 @@
     {
       "id": "p20-21",
       "label": "Pages 20-21",
-      "image": "images/p20-21.jpg",
+      "image": "images/p20-21.jpg?v=1.3.11",
       "alt": "Lu points to the light as Tomas rows toward Wren's little dock.",
       "audio": "audio/p20-21.wav",
       "blocks": [
