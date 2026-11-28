@@ -76,6 +76,11 @@ body {
   text-shadow: 0 1px 3px rgb(255 246 232 / 40%);
 }
 
+#stage[data-page="p22-23"] .text-block[data-tone="dark"] {
+  text-shadow: -1px -1px 0 #fff6e8, 1px -1px 0 #fff6e8,
+    -1px 1px 0 #fff6e8, 1px 1px 0 #fff6e8;
+}
+
 #controls {
   --control-opacity: .7;
   position: absolute;
