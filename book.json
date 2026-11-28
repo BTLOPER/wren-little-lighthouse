@@ -1,15 +1,15 @@
 {
   "title": "Wren, the Little Lighthouse",
-  "version": "1.2",
+  "version": "1.3.3",
   "pages": [
     {
       "id": "cover",
       "label": "Cover",
       "image": "images/cover.jpg",
       "alt": "Wren and Barnaby shine a gentle beam toward a tiny boat.",
-      "audio": null,
+      "audio": "audio/p01.wav",
       "blocks": [
-        { "kind": "title", "text": "Wren,\nthe Little Lighthouse", "x": 720, "y": 70, "width": 1200, "size": 100, "tone": "light", "surface": "none", "align": "center" }
+        { "kind": "title", "text": "Wren,\nthe Little Lighthouse", "x": 720, "y": 70, "width": 1200, "size": 100, "tone": "light", "align": "center" }
       ]
     },
     {
@@ -17,9 +17,9 @@
       "label": "Page 1",
       "image": "images/p01.jpg",
       "alt": "Barnaby peeks over a rounded rock on a cream page.",
-      "audio": null,
+      "audio": "audio/p01.wav",
       "blocks": [
-        { "kind": "title", "text": "Wren,\nthe Little Lighthouse", "x": 180, "y": 160, "width": 1688, "size": 112, "tone": "dark", "surface": "none", "align": "center" }
+        { "kind": "title", "text": "Wren,\nthe Little Lighthouse", "x": 180, "y": 160, "width": 1688, "size": 112, "tone": "dark", "align": "center" }
       ]
     },
     {
@@ -27,9 +27,9 @@
       "label": "Pages 2-3",
       "image": "images/p02-03.jpg",
       "alt": "Wren stands beside her pine tree, smaller than the two distant lighthouses.",
-      "audio": null,
+      "audio": "audio/p02-03.wav",
       "blocks": [
-        { "kind": "story", "text": "On a rocky island at the edge of the sea stood a little lighthouse named Wren. She was the smallest lighthouse on the whole coast, no taller than a pine tree, with a red-striped coat and a round glass window at the very top.", "x": 60, "y": 70, "width": 950, "size": 44, "tone": "dark", "surface": "light", "align": "left" }
+        { "kind": "story", "text": "On a rocky island at the edge of the sea stood a little lighthouse named Wren. She was the smallest lighthouse on the whole coast, no taller than a pine tree, with a red-striped coat and a round glass window at the very top.", "x": 60, "y": 70, "width": 950, "size": 44, "tone": "dark", "align": "left" }
       ]
     },
     {
@@ -37,10 +37,10 @@
       "label": "Pages 4-5",
       "image": "images/p04-05.jpg",
       "alt": "Sunset becomes dusk as worried Wren watches three seagulls leave.",
-      "audio": null,
+      "audio": "audio/p04-05.wav",
       "blocks": [
-        { "kind": "story", "text": "Every evening, when the sun slipped into the water, Wren was supposed to shine her light so the fishing boats could find their way home. But Wren had a secret. She was afraid of the dark.", "x": 60, "y": 55, "width": 900, "size": 42, "tone": "dark", "surface": "light", "align": "left" },
-        { "kind": "story", "text": "\"What if something is out there?\" she whispered to the seagulls. \"What if the dark is bigger than me?\"\n\nThe seagulls only squawked and flew off to their nests.", "x": 1090, "y": 55, "width": 900, "size": 42, "tone": "light", "surface": "dark", "align": "left" }
+        { "kind": "story", "text": "Every evening, when the sun slipped into the water, Wren was supposed to shine her light so the fishing boats could find their way home. But Wren had a secret. She was afraid of the dark.", "x": 60, "y": 55, "width": 900, "size": 42, "tone": "dark", "align": "left" },
+        { "kind": "story", "text": "\"What if something is out there?\" she whispered to the seagulls. \"What if the dark is bigger than me?\"\n\nThe seagulls only squawked and flew off to their nests.", "x": 1090, "y": 55, "width": 900, "size": 42, "tone": "light", "align": "left" }
       ]
     },
     {
@@ -48,9 +48,9 @@
       "label": "Page 6",
       "image": "images/p06.jpg",
       "alt": "Small Wren closes her shutters under a quiet night sky, with only a tiny glow.",
-      "audio": null,
+      "audio": "audio/p06.wav",
       "blocks": [
-        { "kind": "story", "text": "So each night Wren shone only a small, shaky glow, and she kept her eyes tightly shut until morning.", "x": 370, "y": 160, "width": 1308, "size": 50, "tone": "light", "surface": "none", "align": "center" }
+        { "kind": "story", "text": "So each night Wren shone only a small, shaky glow, and she kept her eyes tightly shut until morning.", "x": 370, "y": 160, "width": 1308, "size": 50, "tone": "light", "align": "center" }
       ]
     },
     {
@@ -58,9 +58,9 @@
       "label": "Page 7",
       "image": "images/p07.jpg",
       "alt": "Soaking-wet Barnaby scowls as he climbs the rainy stone steps.",
-      "audio": null,
+      "audio": "audio/p07.wav",
       "blocks": [
-        { "kind": "story", "text": "One stormy evening, a small crab named Barnaby scuttled up her stone steps. He was soaking wet and very cross.\n\n\"Your light is so dim,\" he grumbled. \"I nearly walked into a puddle the size of an ocean.\"", "x": 70, "y": 55, "width": 1200, "size": 42, "tone": "light", "surface": "dark", "align": "left" }
+        { "kind": "story", "text": "One stormy evening, a small crab named Barnaby scuttled up her stone steps. He was soaking wet and very cross.\n\n\"Your light is so dim,\" he grumbled. \"I nearly walked into a puddle the size of an ocean.\"", "x": 70, "y": 55, "width": 1200, "size": 42, "tone": "light", "align": "left" }
       ]
     },
     {
@@ -68,10 +68,10 @@
       "label": "Pages 8-9",
       "image": "images/p08-09.jpg",
       "alt": "Wren looks embarrassed while Barnaby thinks of a kind idea.",
-      "audio": null,
+      "audio": "audio/p08-09.wav",
       "blocks": [
-        { "kind": "story", "text": "\"I'm sorry,\" said Wren. \"I'm scared of the dark. If I shine brightly, I might see something frightening.\"\n\nBarnaby clicked his claws thoughtfully. \"Have you ever actually looked?\"", "x": 740, "y": 100, "width": 1170, "size": 44, "tone": "dark", "surface": "light", "align": "left" },
-        { "kind": "story", "text": "Wren had not.", "x": 800, "y": 650, "width": 1050, "size": 50, "tone": "dark", "surface": "light", "align": "center" }
+        { "kind": "story", "text": "\"I'm sorry,\" said Wren. \"I'm scared of the dark. If I shine brightly, I might see something frightening.\"\n\nBarnaby clicked his claws thoughtfully. \"Have you ever actually looked?\"", "x": 740, "y": 100, "width": 1170, "size": 44, "tone": "light", "align": "left" },
+        { "kind": "story", "text": "Wren had not.", "x": 800, "y": 650, "width": 1050, "size": 50, "tone": "dark", "align": "center" }
       ]
     },
     {
@@ -79,9 +79,9 @@
       "label": "Pages 10-11",
       "image": "images/p10-11.jpg",
       "alt": "A dotted trail marks Barnaby's climb to Wren's lantern above the dark sea.",
-      "audio": null,
+      "audio": "audio/p10-11.wav",
       "blocks": [
-        { "kind": "story", "text": "\"Then let's look together,\" said Barnaby, and he climbed all the way up to sit beside her lamp.", "x": 850, "y": 130, "width": 1050, "size": 48, "tone": "light", "surface": "none", "align": "left" }
+        { "kind": "story", "text": "\"Then let's look together,\" said Barnaby, and he climbed all the way up to sit beside her lamp.", "x": 850, "y": 130, "width": 1050, "size": 48, "tone": "light", "align": "left" }
       ]
     },
     {
@@ -89,9 +89,9 @@
       "label": "Pages 12-13",
       "image": "images/p12-13.jpg",
       "alt": "Tomas and Lu stay close in their little boat among rounded storm waves.",
-      "audio": null,
+      "audio": "audio/p12-13.wav",
       "blocks": [
-        { "kind": "story", "text": "Far out on the black water, a tiny boat rocked on the waves. Inside were a fisherman named Tomas and his daughter, Lu. The storm had blown them off course, and they could not tell which way was home.\n\n\"Papa,\" said Lu, \"I can't see anything at all.\"", "x": 70, "y": 60, "width": 1120, "size": 42, "tone": "light", "surface": "dark", "align": "left" }
+        { "kind": "story", "text": "Far out on the black water, a tiny boat rocked on the waves. Inside were a fisherman named Tomas and his daughter, Lu. The storm had blown them off course, and they could not tell which way was home.\n\n\"Papa,\" said Lu, \"I can't see anything at all.\"", "x": 70, "y": 60, "width": 1120, "size": 42, "tone": "light", "align": "left" }
       ]
     },
     {
@@ -99,9 +99,9 @@
       "label": "Pages 14-15",
       "image": "images/p14-15.jpg",
       "alt": "Soft storm clouds and waves surround trembling Wren and Barnaby.",
-      "audio": null,
+      "audio": "audio/p14-15.wav",
       "blocks": [
-        { "kind": "story", "text": "Back on the island, Wren trembled. The wind howled. The waves crashed. The dark pressed close against her glass.", "x": 1000, "y": 100, "width": 920, "size": 48, "tone": "dark", "surface": "light", "align": "left" }
+        { "kind": "story", "text": "Back on the island, Wren trembled. The wind howled. The waves crashed. The dark pressed close against her glass.", "x": 1000, "y": 100, "width": 920, "size": 48, "tone": "dark", "align": "left" }
       ]
     },
     {
@@ -109,9 +109,9 @@
       "label": "Pages 16-17",
       "image": "images/p16-17.jpg",
       "alt": "Barnaby gently reassures Wren beside her lantern as she takes a deep breath.",
-      "audio": null,
+      "audio": "audio/p16-17.wav",
       "blocks": [
-        { "kind": "story", "text": "\"Just a little brighter,\" said Barnaby. \"I'm right here.\"\n\nWren took a deep breath, the way lighthouses do, which sounds a bit like wind sighing through a window. Then she opened her eyes and\u2026", "x": 55, "y": 75, "width": 760, "size": 42, "tone": "light", "surface": "dark", "align": "left" }
+        { "kind": "story", "text": "\"Just a little brighter,\" said Barnaby. \"I'm right here.\"\n\nWren took a deep breath, the way lighthouses do, which sounds a bit like wind sighing through a window. Then she opened her eyes and\u2026", "x": 55, "y": 75, "width": 760, "size": 42, "tone": "light", "align": "left" }
       ]
     },
     {
@@ -119,10 +119,10 @@
       "label": "Pages 18-19",
       "image": "images/p18-19.jpg",
       "alt": "Wren's enormous golden beam finds the tiny boat in the storm.",
-      "audio": null,
+      "audio": "audio/p18-19.wav",
       "blocks": [
-        { "kind": "reveal", "text": "shone.", "x": 75, "y": 55, "width": 620, "size": 130, "tone": "light", "surface": "none", "align": "left" },
-        { "kind": "story", "text": "Her light swept out across the sea, gold and wide and strong. It touched the tops of the waves. It touched the falling rain. And there, at the very edge of it, it touched a tiny boat.", "x": 850, "y": 55, "width": 1130, "size": 42, "tone": "light", "surface": "dark", "align": "left" }
+        { "kind": "reveal", "text": "shone.", "x": 75, "y": 55, "width": 620, "size": 130, "tone": "light", "align": "left" },
+        { "kind": "story", "text": "Her light swept out across the sea, gold and wide and strong. It touched the tops of the waves. It touched the falling rain. And there, at the very edge of it, it touched a tiny boat.", "x": 850, "y": 55, "width": 1130, "size": 42, "tone": "light", "align": "left" }
       ]
     },
     {
@@ -130,10 +130,10 @@
       "label": "Pages 20-21",
       "image": "images/p20-21.jpg",
       "alt": "Lu points to the light as Tomas rows toward Wren's little dock.",
-      "audio": null,
+      "audio": "audio/p20-21.wav",
       "blocks": [
-        { "kind": "story", "text": "\"Look!\" cried Lu. \"A light! Home is that way!\"", "x": 65, "y": 75, "width": 670, "size": 50, "tone": "dark", "surface": "light", "align": "left" },
-        { "kind": "story", "text": "Tomas turned the boat toward the beam. Slowly, slowly, they rowed through the storm until their boat bumped safely against the island's little dock.", "x": 820, "y": 70, "width": 850, "size": 44, "tone": "dark", "surface": "light", "align": "left" }
+        { "kind": "story", "text": "\"Look!\" cried Lu. \"A light! Home is that way!\"", "x": 65, "y": 75, "width": 670, "size": 50, "tone": "light", "align": "left" },
+        { "kind": "story", "text": "Tomas turned the boat toward the beam. Slowly, slowly, they rowed through the storm until their boat bumped safely against the island's little dock.", "x": 820, "y": 70, "width": 850, "size": 44, "tone": "light", "align": "left" }
       ]
     },
     {
@@ -141,10 +141,10 @@
       "label": "Pages 22-23",
       "image": "images/p22-23.jpg",
       "alt": "The family is safe on the dock, and four little scenes show Wren shining every night.",
-      "audio": null,
+      "audio": "audio/p22-23.wav",
       "blocks": [
-        { "kind": "story", "text": "Wren could hardly believe it. \"I saw what was out there,\" she said. \"It wasn't a monster. It was someone who needed me.\"\n\n\"Most things in the dark are,\" said Barnaby with a yawn. \"Lost, or sleepy, or looking for a way home.\"", "x": 540, "y": 40, "width": 450, "size": 36, "tone": "light", "surface": "dark", "align": "left" },
-        { "kind": "story", "text": "From that night on, Wren shone her brightest every evening. She still felt a little nervous sometimes, when the wind was loud. But then she remembered Lu's small voice and the boat at the edge of her light, and she shone anyway.", "x": 25, "y": 980, "width": 660, "size": 36, "tone": "light", "surface": "dark", "align": "left" }
+        { "kind": "story", "text": "Wren could hardly believe it. \"I saw what was out there,\" she said. \"It wasn't a monster. It was someone who needed me.\"\n\n\"Most things in the dark are,\" said Barnaby with a yawn. \"Lost, or sleepy, or looking for a way home.\"", "x": 540, "y": 40, "width": 450, "size": 36, "tone": "light", "align": "left" },
+        { "kind": "story", "text": "From that night on, Wren shone her brightest every evening. She still felt a little nervous sometimes, when the wind was loud. But then she remembered Lu's small voice and the boat at the edge of her light, and she shone anyway.", "x": 25, "y": 940, "width": 560, "size": 36, "tone": "light", "align": "left" }
       ]
     },
     {
@@ -152,10 +152,10 @@
       "label": "Page 24",
       "image": "images/p24.jpg",
       "alt": "Barnaby sleeps beside Wren's lantern under a gentle moon.",
-      "audio": null,
+      "audio": "audio/p24.wav",
       "blocks": [
-        { "kind": "story", "text": "And every night, Barnaby the crab climbed up her steps to sit beside her, in case she wanted company.", "x": 260, "y": 1100, "width": 1528, "size": 44, "tone": "light", "surface": "dark", "align": "center" },
-        { "kind": "story", "text": "The End.", "x": 700, "y": 1275, "width": 648, "size": 48, "tone": "light", "surface": "none", "align": "center" }
+        { "kind": "story", "text": "And every night, Barnaby the crab climbed up her steps to sit beside her, in case she wanted company.", "x": 1200, "y": 980, "width": 760, "size": 44, "tone": "light", "align": "center" },
+        { "kind": "story", "text": "The End.", "x": 1200, "y": 1300, "width": 760, "size": 48, "tone": "light", "align": "center" }
       ]
     }
   ]

@@ -2,11 +2,9 @@
 
 const stage = document.querySelector("#stage");
 const controls = document.querySelector("#controls");
-const picker = document.querySelector("#page-picker");
 const previous = document.querySelector("#previous");
 const next = document.querySelector("#next");
 const textLayer = document.querySelector("#text-layer");
-const textToggle = document.querySelector("#toggle-text");
 const narration = document.querySelector("#narration");
 const audio = document.querySelector("#audio");
 const fullscreen = document.querySelector("#fullscreen");
@@ -19,15 +17,14 @@ let playbackToken = 0;
 let toolbarTimer;
 let noticeTimer;
 let gestureStart;
+let soundEnabled = false;
 
 function showControls() {
-  document.body.classList.remove("controls-hidden");
+  document.body.classList.remove("controls-quiet");
   clearTimeout(toolbarTimer);
   toolbarTimer = setTimeout(() => {
-    if (!controls.contains(document.activeElement)) {
-      document.body.classList.add("controls-hidden");
-    }
-  }, 4500);
+    document.body.classList.add("controls-quiet");
+  }, 3000);
 }
 
 function notify(message) {
@@ -63,7 +60,6 @@ function validateBook(data) {
       if (typeof block.text !== "string" || !block.text.trim() ||
           !["story", "title", "reveal"].includes(block.kind) ||
           !["light", "dark"].includes(block.tone) ||
-          !["none", "light", "dark"].includes(block.surface) ||
           !["left", "center", "right"].includes(block.align) ||
           ![block.x, block.y, block.width, block.size].every(Number.isFinite) ||
           block.x < 0 || block.y < 0 || block.width < 1 || block.size < 1 ||
@@ -77,9 +73,18 @@ function validateBook(data) {
 function stopNarration() {
   playbackToken++;
   audio.pause();
-  audio.currentTime = 0;
-  narration.textContent = "Read aloud";
-  narration.setAttribute("aria-pressed", "false");
+  audio.removeAttribute("src");
+  audio.load();
+}
+
+function updateSound() {
+  audio.muted = !soundEnabled;
+  const label = soundEnabled ? "Mute narration" : "Enable narration";
+  narration.setAttribute("aria-label", label);
+  narration.setAttribute("aria-pressed", String(soundEnabled));
+  narration.title = label;
+  document.querySelector("#sound-waves").toggleAttribute("hidden", !soundEnabled);
+  document.querySelector("#sound-muted").toggleAttribute("hidden", soundEnabled);
 }
 
 async function render(index) {
@@ -92,7 +97,6 @@ async function render(index) {
   currentIndex = index;
   previous.disabled = index === 0;
   next.disabled = index === book.pages.length - 1;
-  picker.value = pageData.id;
   narration.disabled = true;
   showControls();
   try {
@@ -109,7 +113,6 @@ async function render(index) {
       element.className = "text-block";
       element.dataset.kind = block.kind;
       element.dataset.tone = block.tone;
-      element.dataset.surface = block.surface;
       element.textContent = block.text;
       element.style.left = `${block.x}px`;
       element.style.top = `${block.y}px`;
@@ -122,7 +125,6 @@ async function render(index) {
     stage.setAttribute("aria-label", `${book.title}: ${pageData.label}`);
     stage.dataset.page = pageData.id;
     narration.disabled = !pageData.audio;
-    narration.title = pageData.audio ? "Play this screen's narration" : "Narration has not been added yet";
     if (pageData.audio) {
       audio.src = pageData.audio;
     } else {
@@ -132,6 +134,7 @@ async function render(index) {
     document.querySelector("#loading").hidden = true;
     stage.dataset.ready = "true";
     history.replaceState(null, "", `#${pageData.id}`);
+    if (soundEnabled && pageData.audio) await playNarration();
     return true;
   } catch (error) {
     if (token === renderToken) {
@@ -147,58 +150,45 @@ async function playNarration() {
   try {
     await audio.play();
     if (token !== playbackToken) return;
-    narration.textContent = "Pause";
-    narration.setAttribute("aria-pressed", "true");
   } catch (error) {
     if (token !== playbackToken) return;
     console.error(error);
-    notify(`Narration could not play: ${error.message}. Tap Read aloud to try again.`);
+    soundEnabled = false;
+    updateSound();
+    notify(`Narration could not play: ${error.message}. Tap the sound icon to try again.`);
   }
 }
 
 previous.addEventListener("click", () => { if (currentIndex > 0) render(currentIndex - 1); });
 next.addEventListener("click", () => { if (currentIndex < book.pages.length - 1) render(currentIndex + 1); });
-picker.addEventListener("change", () => {
-  render(book.pages.findIndex(page => page.id === picker.value));
-});
-
-textToggle.addEventListener("click", () => {
-  textLayer.hidden = !textLayer.hidden;
-  textToggle.textContent = textLayer.hidden ? "Show text" : "Hide text";
-  textToggle.setAttribute("aria-pressed", String(!textLayer.hidden));
-});
-
 narration.addEventListener("click", () => {
-  if (audio.paused) {
+  soundEnabled = !soundEnabled;
+  updateSound();
+  if (soundEnabled) {
+    clearTimeout(noticeTimer);
+    notice.textContent = "";
+    if (audio.error) audio.load();
+    if (audio.ended) audio.currentTime = 0;
     playNarration();
   } else {
     playbackToken++;
     audio.pause();
-    narration.textContent = "Read aloud";
-    narration.setAttribute("aria-pressed", "false");
   }
-});
-
-audio.addEventListener("ended", async () => {
-  narration.textContent = "Read aloud";
-  narration.setAttribute("aria-pressed", "false");
-  if (!document.querySelector("#continuous").checked || currentIndex === book.pages.length - 1) return;
-  const ready = await render(currentIndex + 1);
-  if (!ready) return;
-  if (book.pages[currentIndex].audio) await playNarration();
-  else notify("Narration has not been added for this screen. You can continue with Next.");
 });
 
 audio.addEventListener("error", () => {
-  if (book?.pages[currentIndex].audio) {
+  if (audio.error && book?.pages[currentIndex].audio) {
     console.error("Narration load failed", audio.error);
+    playbackToken++;
+    audio.pause();
+    soundEnabled = false;
+    updateSound();
     notify("Could not load this screen's narration. Check its audio file in book.json.");
-    narration.textContent = "Read aloud";
-    narration.setAttribute("aria-pressed", "false");
   }
 });
 
-fullscreen.hidden = !document.fullscreenEnabled;
+fullscreen.disabled = !document.fullscreenEnabled;
+if (fullscreen.disabled) fullscreen.title = "Fullscreen is unavailable in this browser. Try Safari's Add to Home Screen.";
 fullscreen.addEventListener("click", async () => {
   try {
     if (document.fullscreenElement) await document.exitFullscreen();
@@ -209,11 +199,16 @@ fullscreen.addEventListener("click", async () => {
   }
 });
 document.addEventListener("fullscreenchange", () => {
-  fullscreen.textContent = document.fullscreenElement ? "Exit full screen" : "Full screen";
+  const active = Boolean(document.fullscreenElement);
+  const label = active ? "Exit fullscreen" : "Enter fullscreen";
+  fullscreen.setAttribute("aria-label", label);
+  fullscreen.title = label;
+  document.querySelector("#fullscreen-enter").toggleAttribute("hidden", active);
+  document.querySelector("#fullscreen-exit").toggleAttribute("hidden", !active);
 });
 
 document.addEventListener("keydown", event => {
-  if (!book || /^(INPUT|SELECT|BUTTON)$/.test(event.target.tagName)) return;
+  if (!book || /^(INPUT|BUTTON)$/.test(event.target.tagName)) return;
   if (event.key === "ArrowRight" && currentIndex < book.pages.length - 1) {
     event.preventDefault();
     render(currentIndex + 1);
@@ -225,6 +220,7 @@ document.addEventListener("keydown", event => {
 });
 
 stage.addEventListener("pointerdown", event => {
+  if (event.target.closest("button")) return;
   gestureStart = { x: event.clientX, y: event.clientY };
   showControls();
 });
@@ -253,12 +249,6 @@ async function openBook() {
     validateBook(book);
     document.title = book.title;
     document.querySelector("#edition").textContent = `v${book.version}`;
-    for (const page of book.pages) {
-      const option = document.createElement("option");
-      option.value = page.id;
-      option.textContent = page.label;
-      picker.append(option);
-    }
     const requested = location.hash.slice(1);
     const index = book.pages.findIndex(page => page.id === requested);
     if (requested && index < 0) notify(`Unknown screen "${requested}". Opening the cover.`);

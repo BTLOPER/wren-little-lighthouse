@@ -5,13 +5,16 @@ The illustration and story text are separate layers. No words are burned into an
 
 ## Read or share
 
-Version 1.2: [Read the book](https://btloper.github.io/wren-little-lighthouse/).
+Version 1.3.3: [Read the book](https://btloper.github.io/wren-little-lighthouse/).
 [Source repository](https://github.com/BTLOPER/wren-little-lighthouse).
 
 Open the reading link in Safari on iPad, then turn the iPad landscape.
-Tap Next/Previous, swipe horizontally, or use the screen selector.
-Tap the artwork to reveal the controls; they disappear while reading.
-Hide text shows the illustrations alone.
+Use the subtle chevrons at the left and right edges, swipe horizontally, or use
+keyboard arrows to turn pages. There are only four buttons: previous, next, sound/mute,
+and fullscreen. They dim while reading and brighten on interaction.
+Fullscreen stays disabled if the browser does not support it.
+
+The text sits directly on the illustrations with no background panels.
 
 For an app-like view, use Safari's **Share > Add to Home Screen**. This edition requires
 an internet connection; it does not install an offline copy.
@@ -28,27 +31,28 @@ Edit `book.json`. Each screen's `blocks` contains the actual words and layout:
 - `x`, `y`, `width`: position and width on the 2048-by-1536 canvas, in pixels.
 - `size`: font size on that canvas (half that size on a 1024-pixel-wide iPad view).
 - `tone`: `light` or `dark` text.
-- `surface`: `none`, `light` or `dark` for an optional translucent backing.
 - `align`: `left`, `center` or `right`.
 
 The reader scales artwork and text together. Keep blocks inside the canvas and avoid
 faces and important illustration details. Bump `version` when making a new edition;
-the controls show the version being read.
+the small corner label shows the version being read.
 
 The story ends the deep-breath screen on **and...**, with **shone.** revealed on the next
 screen. The wording comes from the original story; only the page-turn punctuation differs.
 
-## Add narration later
+## Narration
 
-No narration recordings are included yet.
+The 14 supplied recordings are included unchanged in `audio`. The cover shares the
+title recording with Page 1.
 
-1. Create an `audio` folder here and add one recording per screen, preferably MP3.
-2. Change that screen's `audio` from `null` to, for example, `"audio/p06.mp3"`.
-3. Preview it and press **Read aloud**. Playback starts only after the reader taps it.
-4. With **Continue** checked, the reader moves to the next screen when the recording
-   ends. If the next screen has no recording, it stops and tells the reader.
+Sound starts off. Tap the speaker icon to start narration; tap it again to mute and
+pause, then enable it to resume. When sound is enabled, turning a page starts that
+page's recording from the beginning. Pages **do not turn automatically** when a
+recording ends.
 
 Keep recordings relative to this folder so the website and ZIP stay portable.
+To replace a recording, update that screen's `audio` path in `book.json`, for example
+`"audio/p06.mp3"`. Set `audio` to `null` for a silent screen.
 Use a voice recording for the complete text on each screen; do not split one recording
 across screens without adjusting the layout.
 

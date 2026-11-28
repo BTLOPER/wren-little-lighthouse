@@ -54,7 +54,6 @@ body {
   position: absolute;
   margin: 0;
   padding: 20px 24px;
-  border-radius: 20px;
   font-family: Georgia, "Times New Roman", serif;
   font-weight: 400;
   line-height: 1.32;
@@ -69,55 +68,77 @@ body {
 
 .text-block[data-tone="light"] {
   color: #fff6e8;
-  text-shadow: 0 2px 7px #102c43;
+  text-shadow: 0 1px 3px #102c43, 0 0 2px #102c43;
 }
 
-.text-block[data-tone="dark"] { color: #253a43; }
-.text-block[data-surface="light"] { background: rgb(244 235 221 / 90%); }
-.text-block[data-surface="dark"] { background: rgb(24 49 71 / 90%); }
+.text-block[data-tone="dark"] {
+  color: #253a43;
+  text-shadow: 0 1px 3px rgb(255 246 232 / 40%);
+}
 
 #controls {
-  position: fixed;
+  --control-opacity: .48;
+  position: absolute;
   z-index: 5;
-  bottom: max(12px, env(safe-area-inset-bottom));
-  left: 50%;
-  transform: translateX(-50%);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  max-width: calc(100vw - 24px);
-  padding: 8px 12px;
-  border: 1px solid rgb(244 235 221 / 24%);
-  border-radius: 18px;
-  background: rgb(17 38 56 / 95%);
-  box-shadow: 0 3px 20px rgb(0 0 0 / 20%);
-  transition: opacity .2s;
-}
-
-body.controls-hidden #controls {
-  opacity: 0;
+  inset: 0;
   pointer-events: none;
 }
 
-button, select {
-  min-height: 44px;
-  border: 1px solid rgb(244 235 221 / 25%);
-  border-radius: 9px;
-  background: #24485d;
+body.controls-quiet #controls { --control-opacity: .24; }
+
+#controls button {
+  position: absolute;
+  width: 44px;
+  height: 44px;
+  padding: 10px;
+  border: 0;
+  background: transparent;
   color: #fff6e8;
-  font: inherit;
-  font-size: 14px;
+  opacity: var(--control-opacity);
+  cursor: pointer;
+  pointer-events: auto;
+  transition: opacity .2s;
 }
 
-button { padding: 0 12px; cursor: pointer; }
-button:disabled { opacity: .48; cursor: default; }
-button:focus-visible, select:focus-visible { outline: 3px solid #f6c453; outline-offset: 2px; }
-#previous, #next { min-width: 44px; padding: 0; font-size: 28px; }
-select { width: 166px; padding: 0 8px; }
-.continue-option { display: flex; align-items: center; gap: 5px; font-size: 12px; }
-.continue-option input { width: 18px; height: 18px; accent-color: #f6c453; }
-#edition { font-size: 11px; white-space: nowrap; opacity: .75; }
+#controls svg {
+  display: block;
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 1px 2px #102c43);
+}
+
+#controls button:disabled { opacity: .1; cursor: default; }
+#controls button:focus-visible {
+  opacity: 1;
+  outline: 2px solid #f6c453;
+  outline-offset: -4px;
+  border-radius: 8px;
+}
+
+#previous, #next { top: 50%; transform: translateY(-50%); }
+#previous { left: max(4px, env(safe-area-inset-left)); }
+#next { right: max(4px, env(safe-area-inset-right)); }
+#narration, #fullscreen { bottom: max(6px, env(safe-area-inset-bottom)); }
+#narration { right: max(54px, calc(env(safe-area-inset-right) + 50px)); }
+#fullscreen { right: max(4px, env(safe-area-inset-right)); }
+#edition {
+  position: absolute;
+  bottom: max(12px, env(safe-area-inset-bottom));
+  left: max(12px, env(safe-area-inset-left));
+  font-size: 10px;
+  opacity: .35;
+  text-shadow: 0 1px 2px #102c43;
+  pointer-events: none;
+}
+
+@media (hover: hover) {
+  #controls button:not(:disabled):hover { opacity: 1; }
+}
 
 #loading, #error, #notice {
   position: fixed;
@@ -133,24 +154,6 @@ select { width: 166px; padding: 0 8px; }
 #notice { top: max(12px, env(safe-area-inset-top)); margin: 0; }
 #notice:empty { display: none; }
 
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-}
-
-@media (max-width: 760px) {
-  #controls { flex-wrap: wrap; gap: 5px; padding: 6px; }
-  button, select { font-size: 12px; }
-  button { padding: 0 8px; }
-  select { width: 135px; }
-  #edition { font-size: 10px; }
-}
-
 @media (prefers-reduced-motion: reduce) {
-  #controls { transition: none; }
+  #controls button { transition: none; }
 }
