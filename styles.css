@@ -77,14 +77,14 @@ body {
 }
 
 #controls {
-  --control-opacity: .48;
+  --control-opacity: .7;
   position: absolute;
   z-index: 5;
   inset: 0;
   pointer-events: none;
 }
 
-body.controls-quiet #controls { --control-opacity: .24; }
+body.controls-quiet #controls { --control-opacity: .55; }
 
 #controls button {
   position: absolute;
@@ -106,10 +106,10 @@ body.controls-quiet #controls { --control-opacity: .24; }
   height: 24px;
   fill: none;
   stroke: currentColor;
-  stroke-width: 1.7;
+  stroke-width: 1.9;
   stroke-linecap: round;
   stroke-linejoin: round;
-  filter: drop-shadow(0 1px 2px #102c43);
+  filter: drop-shadow(0 0 1px #102c43) drop-shadow(0 1px 1px #102c43);
 }
 
 #controls button:disabled { opacity: .1; cursor: default; }
