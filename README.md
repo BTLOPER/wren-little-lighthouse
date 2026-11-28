@@ -5,7 +5,7 @@ The illustration and story text are separate layers. No words are burned into an
 
 ## Read or share
 
-Version 1.3.3: [Read the book](https://btloper.github.io/wren-little-lighthouse/).
+Version 1.3.4: [Read the book](https://btloper.github.io/wren-little-lighthouse/).
 [Source repository](https://github.com/BTLOPER/wren-little-lighthouse).
 
 Open the reading link in Safari on iPad, then turn the iPad landscape.
@@ -36,6 +36,8 @@ Edit `book.json`. Each screen's `blocks` contains the actual words and layout:
 The reader scales artwork and text together. Keep blocks inside the canvas and avoid
 faces and important illustration details. Bump `version` when making a new edition;
 the small corner label shows the version being read.
+When changing the reader's JavaScript or CSS, update their `?v=` values in `index.html`
+as well, so existing readers receive the new assets rather than cached copies.
 
 The story ends the deep-breath screen on **and...**, with **shone.** revealed on the next
 screen. The wording comes from the original story; only the page-turn punctuation differs.
