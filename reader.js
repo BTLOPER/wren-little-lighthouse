@@ -58,7 +58,7 @@ function validateBook(data) {
     ids.add(page.id);
     for (const block of page.blocks) {
       if (typeof block.text !== "string" || !block.text.trim() ||
-          !["story", "title", "reveal"].includes(block.kind) ||
+          !["story", "title", "reveal", "byline"].includes(block.kind) ||
           !["light", "dark"].includes(block.tone) ||
           !["left", "center", "right"].includes(block.align) ||
           ![block.x, block.y, block.width, block.size].every(Number.isFinite) ||
