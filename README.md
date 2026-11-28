@@ -5,7 +5,7 @@ The illustration and story text are separate layers. No words are burned into an
 
 ## Read or share
 
-Version 1.3.7: [Read the book](https://btloper.github.io/wren-little-lighthouse/).
+Version 1.3.8: [Read the book](https://btloper.github.io/wren-little-lighthouse/).
 [Source repository](https://github.com/BTLOPER/wren-little-lighthouse).
 
 Open the reading link in Safari on iPad, then turn the iPad landscape.
